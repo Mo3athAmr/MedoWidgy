@@ -1,0 +1,18 @@
+
+# خطوط تنزل وقت البناء على الماك. ملفات ثمانية رخصتها تمنع رفعها
+MyFonts/
+Resources/Fonts/*.otf
+Resources/Fonts/*.ttf
+!Resources/Fonts/Cairo-Black.ttf
+!Resources/Fonts/NotoKufiArabic-Bold.ttf
+!Resources/Fonts/NotoNaskhArabic-Bold.ttf
+!Resources/Fonts/Tajawal-Bold.ttf
+
+# معرّفاتك وتوقيعك
+Config/Local.xcconfig
+build/
+*.xcodeproj/
+*.entitlements
+*.ipa
+.DS_Store
+__pycache__/

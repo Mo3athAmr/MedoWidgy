@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "Widgety";
+"NSHealthShareUsageDescription" = "To show your steps, energy and sleep in widgets.";
+"NSHealthUpdateUsageDescription" = "The app only reads. It never writes to your health data.";
+"NSMotionUsageDescription" = "To show your steps and distance in widgets.";
+"NSCalendarsFullAccessUsageDescription" = "To show your events in widgets.";
+"NSRemindersFullAccessUsageDescription" = "To show your tasks in widgets.";
+"NSLocationWhenInUseUsageDescription" = "To know your city, for weather and the qibla.";
+"NSLocalNetworkUsageDescription" = "To reach devices on your network, such as your smart home or a local model.";

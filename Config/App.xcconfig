@@ -1,0 +1,5 @@
+// معرّف التطبيق ومجموعة المشاركة بينه وبين الويدجت.
+// لا تعدّل هنا: سوّ ملف Config/Local.xcconfig بمعرّفاتك، وما ينرفع للمستودع.
+APP_ID = app.widgety
+APP_GROUP = group.$(APP_ID)
+#include? "Local.xcconfig"

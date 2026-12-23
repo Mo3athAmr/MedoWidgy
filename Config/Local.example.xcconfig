@@ -1,0 +1,3 @@
+// انسخ هذا الملف باسم Local.xcconfig وحط معرّفاتك.
+APP_ID = com.example.widgety
+APP_GROUP = group.com.example.widgety
