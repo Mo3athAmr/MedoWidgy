@@ -93,7 +93,7 @@ final class ShowcaseTests: XCTestCase {
 
     func testTemplates() async throws {
         guard folder != nil else { throw XCTSkip("showcase only") }
-        let picks: Set = ["moon", "dunes", "prayer", "coin", "plant", "word", "salary", "gazette", "github", "lanes", "beads", "station", "clocks", "boarding", "postcard", "suitcase", "focus", "sadu"]
+        let picks: Set = ["moon", "dunes", "prayer", "coin", "plant", "word", "salary", "gazette", "github", "lanes", "beads", "station", "clocks", "boarding", "postcard", "suitcase", "focus", "sadu", "channel", "shelf", "pad", "steps", "stamp", "gmail", "banknote"]
         for english in [true, false] {
             Lang.override = english ? .en : .ar
             for template in WidgetTemplate.list(english: english) where english || picks.contains(template.id) {
