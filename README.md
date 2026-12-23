@@ -31,7 +31,7 @@ You need an iPhone on iOS 26 or later, a computer for the first setup and an App
 | 🟢 [AltStore Classic](#-altstore-classic) | Mac or Windows | Most people. Renews the app by itself over Wi-Fi |
 | 🔵 [Sideloadly](#-sideloadly) | Mac or Windows | Installing by cable, with nothing extra on the phone |
 | 🟣 [SideStore](#-sidestore) | Only the first time | Renewing later without a computer |
-| 🛠️ [Xcode](#-xcode) | Mac | Signing it on your Mac from the source code |
+| 🔨 [Xcode](#-xcode) | Mac | Signing it on your Mac from the source code |
 
 > [!IMPORTANT]
 > With a free Apple Account, Apple lets an app run for **7 days** before you renew it, allows **3 sideloaded apps** at a time and **10 App IDs** a week. MedoWidgy uses 1 app and 2 App IDs, because the widget is an extension with its own ID. With a paid developer account the app runs for a year.
@@ -74,7 +74,7 @@ You need an iPhone on iOS 26 or later, a computer for the first setup and an App
 
 Renew from the phone itself, with LocalDevVPN connected. After an iOS update you may need the computer again for a new pairing file. The [SideStore guide](https://docs.sidestore.io/docs/installation/install) has the details.
 
-### 🛠️ Xcode
+### 🔨 Xcode
 
 You need a Mac with Xcode 26 or later.
 
