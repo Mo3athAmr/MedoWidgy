@@ -23,7 +23,7 @@ function sample(ctx) {
   const r = random(21), days = {};
   for (let i = 0; i < 84; i++) { const week = new Date(ctx.now - i * D).getDay(), v = r(); if (week !== 5 && v > 0.24) days[key(ctx.now - i * D)] = Math.ceil(v * v * 11); }
   days[key(ctx.now)] = 5;
-  return { login: 'octocat', days, last: { repo: 'widgety', text: 'Add skyline template', at: ctx.now - 34 * 60000 }, repos: [['widgety', 96], ['api', 41], ['site', 23], ['tools', 9]], review: 3, mine: 2, issues: 6 };
+  return { login: 'octocat', days, last: { repo: 'my-app', text: 'Add skyline template', at: ctx.now - 34 * 60000 }, repos: [['my-app', 96], ['api', 41], ['site', 23], ['tools', 9]], review: 3, mine: 2, issues: 6 };
 }
 /** مدينة بمنظور مايل: عمود لكل أسبوع وصف لكل يوم */
 function city(d, ctx, X, Y, a, weeks, rise) {

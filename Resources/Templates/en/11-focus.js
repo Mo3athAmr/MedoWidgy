@@ -50,3 +50,6 @@ function render(ctx) {
   }
   return { background: '#F0B429', padding: { v: 8, leading: 18, trailing: 12 }, content: ui.h([ui.v([ui.text(on ? 'Focus' : done ? 'Well done, take a break' : 'Ready?', 17, { font: 'Tajawal-Bold', color: ink }), on ? ui.live(end, 'timer', 42, { weight: 'black', color: ink, width: 130 }) : ui.text(min + ':00', 42, { weight: 'black', color: ink, monospacedDigit: true }), ui.text(on ? 'Ends ' + fmt.time(end) : 'Tap the dial to start', 12, { color: ink, opacity: 0.75, weight: 'medium' })], { spacing: -2 }), ui.gap(), face], { width: 'fill', height: 'fill' }) };
 }
+
+const __draw = render;
+render = (ctx) => { const t = __draw(ctx); if (t && t.backdrop && (false || ["live"].includes(ctx.family))) t.backdrop.mirror = true; return t; };

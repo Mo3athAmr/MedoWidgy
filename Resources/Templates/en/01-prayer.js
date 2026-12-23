@@ -66,7 +66,7 @@ function render(ctx) {
   const p = s.night ? 0.32 : Math.min(1, Math.max(0, (ctx.now - today.sunrise) / (today.sunset - today.sunrise)));
   if (ctx.family === 'live') {
     const e = all.find(x => ctx.now < x.at + STAY) || next, called = ctx.now >= e.at, soon = e.at - ctx.now <= BEFORE;
-    const wide = ui.canvas(w, h, [{ d: draw.circle(w * 0.56, 38, 23), fill: s.orb + '33' }, { d: draw.circle(w * 0.56, 38, 12), fill: s.orb }, { d: skyline(w, h - 46, true, 0.72) + draw.rect(0, h - 47, w, 47), fill: s.ground }]);
+    const wide = ui.canvas(w, h, [{ d: draw.circle(w * 0.48, 38, 23), fill: s.orb + '33' }, { d: draw.circle(w * 0.48, 38, 12), fill: s.orb }, { d: skyline(w, h - 46, true, 0.72) + draw.rect(0, h - 47, w, 47), fill: s.ground }]);
     const head = ui.v([ui.text(called ? 'Time for the adhan of' : 'Adhan', 13, { color: 'white/0.85', weight: 'medium' }), ui.text(e.name, 34, { font: f, color: 'white' })], { spacing: -7 });
     const count = called ? ui.text(fmt.time(e.at), 28, { weight: 'bold', color: 'white' }) : ui.live(e.at, 'timer', 40, { weight: 'bold', color: 'white', width: 150, align: 'trailing' });
     return { background: { gradient: 'linear', colors: [s.top, s.low], from: 'top', to: 'bottom' }, backdrop: wide, padding: { top: 10, h: 18, bottom: called ? 6 : 10 },

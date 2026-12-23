@@ -22,4 +22,4 @@ function render(ctx) {
 }
 
 const __draw = render;
-render = (ctx) => { const t = __draw(ctx); if (t && t.backdrop && (false || ["medium"].includes(ctx.family))) t.backdrop.mirror = true; return t; };
+render = (ctx) => { const t = __draw(ctx); if (t && t.backdrop && (false || ["medium","large","extraLarge"].includes(ctx.family))) t.backdrop.mirror = true; return t; };

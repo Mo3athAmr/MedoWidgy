@@ -29,3 +29,6 @@ function render(ctx) {
   return { background, padding: { top: head, leading: w - mx + 10, trailing: 16, bottom: 0 }, backdrop: ui.canvas(w, h, [...base, ...marks]),
     content: ui.v([...rows, ui.gap()], { width: 'fill', height: 'fill' }), ...(big ? { content: ui.z([ui.v([...rows, ui.gap()], { width: 'fill', height: 'fill' }), ui.v([ui.h([T(d.today ? 'Today: ' + plural(d.today, ['task', '2 tasks', 'tasks', 'task']) : 'Nothing today', tall ? 28 : 22, { id: 'title', font: F }), ui.gap(), d.late ? T('Late: ' + d.late, 14, { id: 'late', font: F, color: red }) : null], { width: 'fill', y: tall ? -52 : -42 }), ui.gap()], { width: 'fill', height: 'fill' })], { width: 'fill', height: 'fill' }) } : {}) };
 }
+
+const __draw = render;
+render = (ctx) => { const t = __draw(ctx); if (t && t.backdrop && (true || [].includes(ctx.family))) t.backdrop.mirror = true; return t; };

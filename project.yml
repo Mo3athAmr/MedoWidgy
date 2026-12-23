@@ -10,8 +10,8 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.9"
-    CURRENT_PROJECT_VERSION: "11"
+    MARKETING_VERSION: "1.9.1"
+    CURRENT_PROJECT_VERSION: "12"
     TARGETED_DEVICE_FAMILY: "1"
 targets:
   Widgety:
@@ -35,7 +35,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: ويدجتي
+        CFBundleDisplayName: MedoWidgy
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
@@ -69,12 +69,12 @@ targets:
         LSSupportsOpeningDocumentsInPlace: false
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: app.widgety.package
-            UTTypeDescription: ويدجت من ويدجتي
+            UTTypeDescription: ويدجت من MedoWidgy
             UTTypeConformsTo: [public.json]
             UTTypeTagSpecification:
               public.filename-extension: [widgety]
         CFBundleDocumentTypes:
-          - CFBundleTypeName: ويدجت من ويدجتي
+          - CFBundleTypeName: ويدجت من MedoWidgy
             LSHandlerRank: Owner
             CFBundleTypeRole: Editor
             LSItemContentTypes: [app.widgety.package]
@@ -104,7 +104,7 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: ويدجتي
+        CFBundleDisplayName: MedoWidgy
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en

@@ -45,7 +45,7 @@ struct ChatView: View {
             .scrollDismissesKeyboard(.interactively)
             .background { Backdrop() }
             .safeAreaInset(edge: .bottom) { Composer() }
-            .navigationTitle(store.current.items.isEmpty ? L("ويدجتي") : store.current.title)
+            .navigationTitle(store.current.items.isEmpty ? L("MedoWidgy") : store.current.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -85,7 +85,7 @@ struct ChatView: View {
                     Spacer()
                     Button(L("كل القوالب")) { Router.shared.showTemplates = true; Router.shared.tab = .library }.font(.subheadline)
                 }
-                ScrollView(.horizontal) {
+                SideScroll {
                     LazyHStack(spacing: 12) {
                         ForEach(WidgetTemplate.all.filter { $0.definition.sizes.contains(.small) }.prefix(9)) { template in
                             Button { Router.shared.template = template } label: { TemplateTile(template: template, key: .small, width: 112) }
@@ -210,7 +210,7 @@ struct SizeChips: View {
 
     var body: some View {
         if sizes.count > 1 {
-            ScrollView(.horizontal) {
+            SideScroll {
                 HStack(spacing: 8) { ForEach(sizes) { key in Chip(title: key.title, selected: key == selected) { choose(key) } } }.padding(2)
             }
             .scrollIndicators(.hidden)
@@ -305,7 +305,7 @@ private struct Composer: View {
 
     /// الصور ومعها ألوانها، تتأكد منها قبل ما ترسل.
     private var attachments: some View {
-        ScrollView(.horizontal) {
+        SideScroll {
             HStack(spacing: 14) {
                 ForEach(pictures) { picture in
                     HStack(spacing: 8) {
@@ -392,7 +392,7 @@ private struct TagSuggestions: View {
     var body: some View {
         let list = options
         if !list.isEmpty {
-            ScrollView(.horizontal) {
+            SideScroll {
                 LazyHStack(spacing: 12) {
                     ForEach(list) { option in
                         let def = option.definition

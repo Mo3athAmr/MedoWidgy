@@ -1,7 +1,8 @@
 #!/bin/bash
-# يبني ويدجتي على الماك ويحط ملف IPA في سطح المكتب.
+# يبني MedoWidgy على الماك ويحط ملف IPA في سطح المكتب.
 #   bash build.command        يبني النسخة
 #   bash build.command test   يشغّل الاختبارات على المحاكي (اختياري)
+#   bash build.command showcase   يصوّر القوالب والشاشات في build/showcase
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 OUT="$HOME/Desktop/Widgety"
@@ -57,13 +58,25 @@ if ls MyFonts/*.[ot]tf >/dev/null 2>&1; then
 fi
 "$GEN" generate --quiet >> "$LOG" 2>&1 || { tail -20 "$LOG"; fail "ما قدر يجهز المشروع."; }
 
-if [ "${1:-}" = "test" ]; then
+if [ "${1:-}" = "test" ] || [ "${1:-}" = "showcase" ]; then
   ID=$(xcrun simctl list devices available | grep -E 'iPhone.*Pro' | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}' | head -1)
   [ -n "$ID" ] || fail "ما فيه محاكي iPhone. شغّل:  xcodebuild -downloadPlatform iOS"
-  mkdir -p build/shots
+  mkdir -p build/shots build/showcase
+  ONLY=()
+  if [ "$1" = "showcase" ]; then
+    # الأمثلة تنحسب من الوقت الحالي، فنختار منطقة ساعتها الآن العصر عشان يطلع المغرب وقت المغرب. الأندية على وقت الرياض
+    export TEST_RUNNER_SHOWCASE_DIR="$PWD/build/showcase"
+    if [ -z "${2:-}" ]; then bash "$0" showcase testClubs; for T in testTemplates testLive testScreens; do bash "$0" showcase $T || exit 1; done; exit 0; fi
+    ONLY=(-only-testing:"WidgetyTests/ShowcaseTests/$2")
+    if [ "$2" != "testClubs" ]; then
+      for Z in America/New_York America/Chicago America/Los_Angeles Pacific/Honolulu Pacific/Auckland Asia/Tokyo Asia/Bangkok Asia/Karachi Asia/Riyadh Europe/Paris Atlantic/Azores America/Sao_Paulo; do
+        H=$(TZ=$Z date +%H); case $H in 15|16) export TEST_RUNNER_TZ=$Z;; esac
+      done
+    fi
+  fi
   echo "• يختبر على المحاكي، ياخذ دقائق"
   TEST_RUNNER_SHOTS_DIR="$PWD/build/shots" xcodebuild -project Widgety.xcodeproj -scheme Widgety -destination "platform=iOS Simulator,id=$ID" \
-    -derivedDataPath build/sim CODE_SIGN_IDENTITY=- test >> "$LOG" 2>&1
+    -derivedDataPath build/sim CODE_SIGN_IDENTITY=- ${ONLY[@]+"${ONLY[@]}"} test >> "$LOG" 2>&1
   CODE=$?
   grep -E "error:|Executed [0-9]+ test" "$LOG" | sort -u | tail -40
   [ $CODE -eq 0 ] && echo "✓ الاختبارات ناجحة" || fail "فيه اختبارات فشلت. قل لـ Claude يقرأ السجل."
@@ -91,7 +104,7 @@ codesign --force --sign - --timestamp=none --entitlements build/WidgetyWidget.en
   && codesign --verify --deep --strict "$APP" >> "$LOG" 2>&1 || { tail -5 "$LOG"; fail "التوقيع المبدئي فشل."; }
 
 VERSION=$($PB -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
-IPA="$OUT/Widgety-$VERSION-$(date +%Y%m%d-%H%M).ipa"
+IPA="$OUT/MedoWidgy-$VERSION-$(date +%Y%m%d-%H%M).ipa"
 (cd build && rm -f Widgety.ipa && zip -qry Widgety.ipa Payload) && cp build/Widgety.ipa "$IPA" || fail "ما قدر يحفظ الملف."
 echo "SUCCEEDED: $IPA" >> "$LOG"
 echo; echo "✓ جاهز خلال $(( $(date +%s) - START )) ثانية: سطح المكتب ثم Widgety ثم $(basename "$IPA")"

@@ -99,7 +99,7 @@ struct MCPClient: Sendable {
         return session
     }
 
-    private static let info: JSONValue = ["name": "Widgety", "version": "1.9"]
+    private static let info: JSONValue = ["name": "MedoWidgy", "version": "1.9"]
 
     private func message(_ method: String, _ params: [String: JSONValue], version: String, session: String? = nil, headers: [String: String] = [:], note: Bool = false) -> URLRequest {
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 25)

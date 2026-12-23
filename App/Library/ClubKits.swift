@@ -207,6 +207,11 @@ struct ClubKits {
     // MARK: إعداد القالب
 
     /// إعداد كامل وجاهز. الوكيل يحسنه، ويشتغل لحاله بدون وكيل.
+    /// أطقم مضبوطة باليد. ألوان الرسومات في ويكيبيديا تطلع فاقعة لبعض الأندية
+    private static let tuned: [Int: String] = [
+        83: ##"[{"collar":"round","trim":"#9A233C","patternOpacity":1,"corner":"#D2A839","accent":"#D2A839","cornerLines":3,"patternCount":7,"patternColor":"#671629","pattern":"stripes","shirt":{"stripe":"#9A233C","body":"#0F284F","dot":"#D2A839","detail":"#D2A839"},"ink":"#FFFBF2","piping":"#D2A839","bg":["#2C4977","#0F284F","#0F284F"],"sub":"#F2EAF0"},{"trim":"#741CCD","bg":["#020202","#1F0937","#741CCD"],"pattern":"diamonds","collar":"round","shirt":{"detail":"#741CCD","dot":"#D2A839","body":"#020202","stripe":null},"accent":"#FFE49F","piping":"#020202","cornerLines":3,"corner":"#D2A839","ink":"#FFFBF2","sub":"#E9DFF6"},{"trim":"#262F5B","collar":"v","patternOpacity":1,"corner":"#262F5B","accent":"#262F5B","cornerLines":3,"patternColor":"#03B9C8","pattern":"halves","shirt":{"stripe":null,"body":"#89DAD4","dot":"#262F5B","detail":"#262F5B"},"ink":"#0D1720","piping":"#03B9C8","bg":["#91DDD7","#89DAD4","#76BBB6"],"sub":"#193238"}]"##
+    ]
+
     var config: JSONValue {
         let subtle = ["waves", "diamonds", "checks"]
         let list: [JSONValue] = kits.enumerated().map { index, kit in
@@ -266,7 +271,7 @@ struct ClubKits {
             fabric["shirt"] = ["body": .string(base), "detail": .string(second), "dot": .string(others.last ?? second), "stripe": shirtStripe]
             return fabric
         }
-        return ["id": .number(Double(id)), "name": .string(Lang.isEnglish ? name : arabic), "league": .string(league), "names": [:], "crests": [:], "kits": .array(list)]
+        return ["id": .number(Double(id)), "name": .string(Lang.isEnglish ? name : arabic), "league": .string(league), "names": [:], "crests": [:], "kits": Self.tuned[id].flatMap(JSONValue.parse) ?? .array(list)]
     }
 
     /// يرجع قائمة المشاكل بكلام يفهمه الموديل. فارغة يعني سليم.
@@ -341,7 +346,7 @@ struct ClubKits {
     private static func data(_ url: URL) async throws -> Data {
         var request = URLRequest(url: url, timeoutInterval: 20)
         // ويكيبيديا تطلب من التطبيقات تعرّف نفسها
-        request.setValue("Widgety/1.9 (open source iPhone app)", forHTTPHeaderField: "User-Agent")
+        request.setValue("MedoWidgy/1.9 (open source iPhone app)", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw Failure(message: L("ما رد \(url.host ?? L("المصدر")).")) }
         return data

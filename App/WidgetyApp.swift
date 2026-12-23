@@ -19,7 +19,7 @@ struct WidgetyApp: App {
 }
 
 /// كل الشاشات تنبني من جديد لما تتغير اللغة، فما يبقى نص قديم ولا اتجاه غلط.
-private struct LanguageRoot: View {
+struct LanguageRoot: View {
     @State private var router = Router.shared
     var body: some View { RootView().id(router.language).appLanguage() }
 }
@@ -148,5 +148,25 @@ struct Backdrop: View {
                Color(red: 0.88, green: 0.95, blue: 0.96), .init(white: 0.985), Color(red: 1, green: 0.94, blue: 0.83),
                .init(white: 0.98), .init(white: 0.98), Color(red: 0.84, green: 0.94, blue: 0.94)])
         .ignoresSafeArea()
+    }
+}
+
+/// قائمة أفقية تبدأ من أولها حتى لو لغة التطبيق عكس لغة الجهاز. النظام يحسب بداية التمرير من لغة الجهاز،
+/// فنعطيه اتجاهها، ويبقى المحتوى على اتجاه لغة التطبيق.
+struct SideScroll<Content: View>: View {
+    @ViewBuilder var content: Content
+    @State private var width: CGFloat = 0
+
+    var body: some View {
+        let device: LayoutDirection = UIApplication.shared.userInterfaceLayoutDirection == .rightToLeft ? .rightToLeft : .leftToRight
+        if device == Lang.direction {
+            ScrollView(.horizontal) { content }
+        } else {
+            // إذا المحتوى أقصر من الشاشة، يبقى ملاصق لجهة البداية
+            ScrollView(.horizontal) { content.frame(minWidth: width, alignment: .leading).environment(\.layoutDirection, Lang.direction) }
+                .onScrollGeometryChange(for: CGFloat.self) { $0.containerSize.width - $0.contentInsets.leading - $0.contentInsets.trailing } action: { _, new in width = max(0, new) }
+                .defaultScrollAnchor(.trailing, for: .initialOffset)
+                .environment(\.layoutDirection, device)
+        }
     }
 }

@@ -72,7 +72,7 @@ final class ChatGPTAuth: NSObject {
 
         var parts = URLComponents(string: Self.issuer + "/api/accounts/authorize")!
         var items: [URLQueryItem] = [.init(name: "client_id", value: known ?? "dynamic_agent_client")]
-        if known == nil { items.append(.init(name: "agent_name_hint", value: "Widgety")) }
+        if known == nil { items.append(.init(name: "agent_name_hint", value: "MedoWidgy")) }
         items += [
             .init(name: "ext_agent_host_id", value: hostID),
             .init(name: "response_type", value: "code"),

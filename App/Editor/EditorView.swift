@@ -73,7 +73,7 @@ struct EditorView: View {
 
     private var sizePicker: some View {
         HStack(spacing: 10) {
-            ScrollView(.horizontal) {
+            SideScroll {
                 HStack(spacing: 8) {
                     ForEach(model.definition.sizes) { key in
                         Chip(title: key.title, selected: model.size == key) { model.size = key }

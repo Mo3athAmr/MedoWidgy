@@ -78,7 +78,7 @@ globalThis.service = (() => {
     off: (ctx, app, title, color) => {
       const c = color || {}, tiny = ctx.family === 'small' || ctx.family === 'live', linked = ctx.error && !/not connected|not in the widget/.test(ctx.error);
       return ui.v([ui.gap(), { type: 'image', id: 'logo', url: 'logo:' + app, mode: 'fit', width: tiny ? 38 : 48, height: tiny ? 38 : 48, fallback: 'link' }, ui.text(title, tiny ? 15 : 18, { id: 'title', weight: 'bold', color: c.ink, padding: { top: 10 } }),
-        ui.text(__ltr() ? (linked ? 'No connection, will retry' : 'Connect it in Widgety settings') : linked ? 'تعذر الاتصال، بيحاول مرة ثانية' : 'اربطه من إعدادات ويدجتي', 12, { id: 'hint', color: c.sub || c.ink, lines: 2, align: 'center', padding: { top: 2 } }), ui.gap()], { width: 'fill', height: 'fill', align: 'center' });
+        ui.text(__ltr() ? (linked ? 'No connection, will retry' : 'Connect it in MedoWidgy settings') : linked ? 'تعذر الاتصال، بيحاول مرة ثانية' : 'اربطه من إعدادات MedoWidgy', 12, { id: 'hint', color: c.sub || c.ink, lines: 2, align: 'center', padding: { top: 2 } }), ui.gap()], { width: 'fill', height: 'fill', align: 'center' });
     },
   };
 })();
@@ -181,7 +181,7 @@ globalThis.device = (() => {
     off: (ctx, name, title, color) => {
       const c = color || {}, tiny = ctx.family === 'small' || ctx.family === 'live', known = ctx.error && !/not allowed|not in the widget/.test(ctx.error);
       return ui.v([ui.gap(), ui.sym(icons[name], tiny ? 28 : 38, { id: 'icon', color: c.ink }), ui.text(title, tiny ? 15 : 18, { id: 'title', weight: 'bold', color: c.ink, padding: { top: 10 } }),
-        ui.text(__ltr() ? (known ? 'No reading yet, will retry' : 'Turn on iPhone data in Widgety settings') : known ? 'ما وصلت قراءة، بيحاول مرة ثانية' : 'فعّل بيانات الآيفون من إعدادات ويدجتي', 12, { id: 'hint', color: c.sub || c.ink, lines: 2, align: 'center', padding: { top: 2 } }), ui.gap()], { width: 'fill', height: 'fill', align: 'center' });
+        ui.text(__ltr() ? (known ? 'No reading yet, will retry' : 'Turn on iPhone data in MedoWidgy settings') : known ? 'ما وصلت قراءة، بيحاول مرة ثانية' : 'فعّل بيانات الآيفون من إعدادات MedoWidgy', 12, { id: 'hint', color: c.sub || c.ink, lines: 2, align: 'center', padding: { top: 2 } }), ui.gap()], { width: 'fill', height: 'fill', align: 'center' });
     },
   };
 })();

@@ -44,7 +44,7 @@ struct DirectLink: Codable, Hashable, Sendable {
     /// يحط المفتاح في مكانه.
     func signed(_ request: URLRequest, _ secret: String?) -> URLRequest {
         var request = request
-        request.setValue("Widgety/1.0 (iPhone)", forHTTPHeaderField: "User-Agent")
+        request.setValue("MedoWidgy/1.9 (iPhone)", forHTTPHeaderField: "User-Agent")
         for (name, value) in headers ?? [:] { request.setValue(value, forHTTPHeaderField: name) }
         guard let secret else { return request }
         switch auth {

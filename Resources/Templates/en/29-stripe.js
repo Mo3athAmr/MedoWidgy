@@ -33,7 +33,7 @@ function render(ctx) {
   if (fam === 'small') return { background, padding: { bottom: 11, h: 12, top: 0 }, backdrop: ui.canvas(w, h, till(w * 0.1, h * 0.12, w * 0.8)), content: ui.v([ui.gap(), note], { width: 'fill', height: 'fill', align: 'center' }) };
   const week = Array.from({ length: 7 }, (_, i) => d.days[key(ctx.now - (6 - i) * D)] || 0), sum = week.reduce((a, b) => a + b, 0), item = (c, i) => ui.h([T(c.name, 14, { id: 'n' + i, width: 'fill', strikethrough: c.back }), T(cash(c.v), 14, { id: 'v' + i, weight: 'bold', monospacedDigit: true })], { width: 'fill', spacing: 8 });
   if (fam === 'medium') {
-    const W = h * 1.06; return { background, padding: { v: 16, leading: 18, trailing: W + 26 }, backdrop: ui.canvas(w, h, till(14, h * 0.14, W)), content: ui.v([note, T('Week: ' + cash(sum), 13, { id: 'week', color: sub }), ui.gap(), ...d.last.slice(0, 3).map(item)], { width: 'fill', height: 'fill', spacing: 3 }) };
+    const W = h * 1.06; return { background, padding: { v: 16, leading: 18, trailing: W + 26 }, backdrop: ui.canvas(w, h, till(w - 14 - W, h * 0.14, W)), content: ui.v([note, T('Week: ' + cash(sum), 13, { id: 'week', color: sub }), ui.gap(), ...d.last.slice(0, 3).map(item)], { width: 'fill', height: 'fill', spacing: 3 }) };
   }
   // الشريط الورقي يطلع من الكاشير بحافة مسننة
   const tall = fam === 'extraLarge', W = w * (tall ? 0.74 : 0.6), x = (w - W) / 2, y = tall ? 28 : 24, py = y + W * 0.84, pw = w - 44, teeth = []; for (let i = 0; i <= 26; i++) teeth.push([22 + pw * i / 26, h - (i % 2 ? 12 : 18)]);

@@ -65,3 +65,6 @@ function render(ctx) {
   return { background: bg, padding: { top: 0, leading: 62, trailing: 20, bottom: 14 }, backdrop: ui.canvas(w, h, items),
     content: ui.v([ui.h([ui.v([T(fmt.weekday(ctx.now), tall ? 28 : 21, { id: 'day', font: 'NotoKufiArabic-Bold' }), T(left ? 'Left today: ' + plural(left, ['Event', '2 events', 'events', 'Event']) : 'All events done for today', 13, { id: 'left', color: sub })], { spacing: 0 }), ui.gap(), T(fmt.date(ctx.now, { day: 'numeric' }), tall ? 46 : 36, { id: 'date', weight: 'light' })], { width: 'fill', height: top - 10, anchor: 'leading' }), { type: 'spacer', height: 10 }, ...rows], { width: 'fill', height: 'fill' }) };
 }
+
+const __draw = render;
+render = (ctx) => { const t = __draw(ctx); if (t && t.backdrop && (true || [].includes(ctx.family))) t.backdrop.mirror = true; return t; };

@@ -8,7 +8,7 @@ struct WidgetPackage: Codable, Identifiable {
 
     var id: String { widget.id }
 
-    struct Failure: LocalizedError { var errorDescription: String? { L("هذا الملف مو ويدجت من ويدجتي، أو انخرب وقت النقل.") } }
+    struct Failure: LocalizedError { var errorDescription: String? { L("هذا الملف مو ويدجت من MedoWidgy، أو انخرب وقت النقل.") } }
 
     init(_ def: WidgetDefinition) { widget = def }
 

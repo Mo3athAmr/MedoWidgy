@@ -79,7 +79,7 @@ final class LiveCenter {
 
     func sync(_ id: String, force: Bool = false) async {
         guard store.isLive(id), let def = store.widget(id), def.sizes.contains(.live), !busy.contains(id) else { return }
-        guard isAllowed else { status[id] = L("مقفل من إعدادات الآيفون: ويدجتي، ثم Live Activities"); return }
+        guard isAllowed else { status[id] = L("مقفل من إعدادات الآيفون: MedoWidgy، ثم Live Activities"); return }
         busy.insert(id)
         defer { busy.remove(id) }
 
@@ -193,7 +193,7 @@ final class LiveCenter {
 
     /// يشغّل نشاط حي فعلي ببيانات المراحل، كل كم ثانية مرحلة، ثم يختفي.
     func rehearse(_ def: WidgetDefinition, _ stages: [LiveStage], every seconds: Double = 6) async -> String? {
-        guard isAllowed else { return L("النشاط الحي مقفل. افتح إعدادات الآيفون، ثم ويدجتي، وشغّل Live Activities.") }
+        guard isAllowed else { return L("النشاط الحي مقفل. افتح إعدادات الآيفون، ثم MedoWidgy، وشغّل Live Activities.") }
         guard !rehearsing, let first = stages.first else { return nil }
         func content(_ stage: LiveStage) -> ActivityContent<LiveAttributes.ContentState> {
             let frame = LiveFrame(lock: stage.lock, island: stage.island ?? .null, after: nil)

@@ -8,6 +8,6 @@ function render(ctx) {
   if (f === 'small') { const c = L[1] || L[0]; return { background: bg, backdrop: ui.canvas(w, h, [wall, ...face(w / 2, h * 0.39, h * 0.29, c, 1)]), padding: { bottom: 11 }, content: ui.v([ui.gap(), text(c, 15)], { width: 'fill', height: 'fill' }) }; }
   // أول مدينة يمين: نرسم من اليمين عشان توافق ترتيب الأسماء
   const [cols, rows] = f === 'medium' ? [3, 1] : f === 'large' ? [2, 2] : [2, 3], cw = (w - 20) / cols, ch = (h - 16) / rows, list = L.slice(0, cols * rows), R = f === 'medium' ? Math.min(cw * 0.4, 42) : Math.min(cw * 0.37, ch * 0.33);
-  const art = list.flatMap((c, i) => face(w - 10 - cw * (i % cols + 0.5), 8 + ch * Math.floor(i / cols) + R + (f === 'medium' ? 8 : 13), R, c, i));
+  const art = list.flatMap((c, i) => face(10 + cw * (i % cols + 0.5), 8 + ch * Math.floor(i / cols) + R + (f === 'medium' ? 8 : 13), R, c, i));
   return { background: bg, backdrop: ui.canvas(w, h, [wall, ...art]), padding: { h: 10, v: 8 }, content: ui.v(Array.from({ length: rows }, (_, y) => ui.h(Array.from({ length: cols }, (_, x) => { const c = list[y * cols + x]; return ui.v([ui.gap(), c ? text(c, f === 'medium' ? 14 : 17) : null], { width: 'fill', height: 'fill', padding: { bottom: f === 'medium' ? 7 : 4 } }); }), { width: 'fill', height: ch })), { width: 'fill', height: 'fill' }) };
 }

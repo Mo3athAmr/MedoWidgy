@@ -336,7 +336,7 @@ enum ServiceSignIn {
             var request = URLRequest(url: address, timeoutInterval: 20)
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            request.httpBody = JSONValue.object(["client_name": "Widgety", "redirect_uris": [.string(redirect)], "grant_types": ["authorization_code", "refresh_token"], "response_types": ["code"],
+            request.httpBody = JSONValue.object(["client_name": "MedoWidgy", "redirect_uris": [.string(redirect)], "grant_types": ["authorization_code", "refresh_token"], "response_types": ["code"],
                                                  "token_endpoint_auth_method": "none", "application_type": "native"]).data
             last = try await DirectHTTP.send(request)
             if (200..<300).contains(last.status), let json = JSONValue.parse(last.data), let id = json["client_id"]?.stringValue {
@@ -351,7 +351,7 @@ enum ServiceSignIn {
 
 // MARK: الاختصارات
 
-/// أي تطبيق يدعم الاختصارات يقدر يرسل قيمة لويدجتي، حتى لو ما له API.
+/// أي تطبيق يدعم الاختصارات يقدر يرسل قيمة لMedoWidgy، حتى لو ما له API.
 struct SaveValueIntent: AppIntent {
     static let title: LocalizedStringResource = "احفظ قيمة للويدجت"
     static let description = IntentDescription("يحفظ أي قيمة من اختصاراتك عشان تظهر في الويدجت.")

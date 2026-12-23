@@ -34,7 +34,7 @@ struct UsageView: View {
                 Section {
                     Button(L("صفّر العداد"), role: .destructive) { clearing = true }
                 } footer: {
-                    Text(L("يعد طلبات ويدجتي فقط ومن هذي النسخة وطالع. التكلفة من المزود إذا رجعها، وإلا محسوبة من الأسعار المعلنة في models.dev، فالفاتورة الأدق عند المزود. الطلب اللي ينقطع بنصه ما ينحسب هنا."))
+                    Text(L("يعد طلبات MedoWidgy فقط ومن هذي النسخة وطالع. التكلفة من المزود إذا رجعها، وإلا محسوبة من الأسعار المعلنة في models.dev، فالفاتورة الأدق عند المزود. الطلب اللي ينقطع بنصه ما ينحسب هنا."))
                 }
             }
         }
@@ -141,7 +141,7 @@ struct PlanUsageRow: View {
         }
         let today = UsageLedger.merged(ledger.since(1).filter(\.plan)), week = UsageLedger.merged(ledger.since(7).filter(\.plan))
         if week.requests > 0 {
-            LabeledContent(L("صرف ويدجتي اليوم"), value: UsageView.tokens(today.total))
+            LabeledContent(L("صرف MedoWidgy اليوم"), value: UsageView.tokens(today.total))
             LabeledContent(L("آخر 7 أيام"), value: UsageView.tokens(week.total))
         }
     }

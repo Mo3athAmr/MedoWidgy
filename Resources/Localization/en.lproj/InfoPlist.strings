@@ -1,4 +1,4 @@
-"CFBundleDisplayName" = "Widgety";
+"CFBundleDisplayName" = "MedoWidgy";
 "NSHealthShareUsageDescription" = "To show your steps, energy and sleep in widgets.";
 "NSHealthUpdateUsageDescription" = "The app only reads. It never writes to your health data.";
 "NSMotionUsageDescription" = "To show your steps and distance in widgets.";

@@ -184,7 +184,7 @@ struct TemplateGrid: View {
 
     var body: some View {
         VStack(spacing: 18) {
-            ScrollView(.horizontal) {
+            SideScroll {
                 HStack(spacing: 8) {
                     Chip(title: L("الكل"), selected: category == nil) { category = nil }
                     ForEach(WidgetTemplate.categories, id: \.self) { item in

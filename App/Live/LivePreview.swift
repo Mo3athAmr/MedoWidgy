@@ -129,7 +129,7 @@ struct LivePreviewView: View {
         HStack(spacing: 10) {
             Button { playing.toggle() } label: { Label(playing ? L("وقّف") : L("شغّل المراحل"), systemImage: playing ? "pause.fill" : "play.fill").labelStyle(.iconOnly).frame(width: 22, height: 22) }
                 .buttonStyle(.glassProminent).buttonBorderShape(.circle)
-            ScrollView(.horizontal) {
+            SideScroll {
                 HStack(spacing: 8) {
                     ForEach(Array(stages.enumerated()), id: \.offset) { n, stage in
                         Chip(title: stage.name, selected: n == index) { playing = false; withAnimation(.snappy) { index = n } }

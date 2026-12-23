@@ -37,3 +37,6 @@ function render(ctx) {
   return { background, padding: { top: f + 14, h: 22, bottom: 18 }, backdrop: ui.canvas(w, h, [{ d: draw.rect(0, f - 8, w, h), fill: '#E8CDA2' }, ...t.items, ...screen(t, tall ? 58 : 50)]),
     content: ui.v([ui.h([T(d.name, 18, { id: 'name', font: F }), ui.gap(), up ? T(up + ' new', 14, { id: 'gain', weight: 'bold', color: '#1F7A4D' }) : null], { width: 'fill' }), ui.gap(), ...(tall ? [ui.h([stat(fmt.compact(d.views), 'Views', 'views'), stat(fmt.number(d.count), 'Videos', 'count')], { width: 'fill' }), ui.gap(), d.log.length > 3 ? { type: 'chart', values: d.log.map(x => x[1]), kind: 'area', color: '#D3202B', height: 54, width: 'fill' } : null, ui.gap()] : []), ui.v(d.videos.slice(0, tall ? 4 : 3).map((v, i) => video(v, i, 14)), { spacing: tall ? 10 : 7, width: 'fill' })], { width: 'fill', height: 'fill' }) };
 }
+
+const __draw = render;
+render = (ctx) => { const t = __draw(ctx); if (t && t.backdrop && (false || ["medium"].includes(ctx.family))) t.backdrop.mirror = true; return t; };

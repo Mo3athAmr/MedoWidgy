@@ -53,6 +53,11 @@ final class ChatStore {
         #endif
     }
 
+    #if DEBUG
+    /// محادثة جاهزة للقطات الشاشة، بدون ما تنحفظ
+    func show(_ demo: Conversation) { conversations.removeAll { $0.title == demo.title }; conversations.insert(demo, at: 0); currentID = demo.id }
+    #endif
+
     private var index: Int { conversations.firstIndex { $0.id == currentID } ?? 0 }
     var current: Conversation { conversations[index] }
     /// هل المحادثة المفتوحة هي الشغالة

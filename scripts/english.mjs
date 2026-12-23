@@ -22,12 +22,20 @@ function translate(src) {
 }
 /** تعديلات تخص النسخة الإنجليزية من قالب: مصدر بلغة ثانية، أو سطور أقل */
 /** قوالب رسمتها ثابتة على جهة: تنقلب في الإنجليزي حتى يبقى النص على مساحته. * كل المقاسات */
-const M = 'medium', L = 'large', X = 'extraLarge', S = 'small', MIRROR = { '01': '*', '02': '*', '07': [M], '08': '*', '10': [M], '12': [M], '13': [M], '17': [S, M], '21': [M, L, X], '22': [M], '32': [M], '44': [M], '45': [M], '50': '*', '63': [M], '64': [M, L, X], '65': '*', '66': '*', '69': [M, L, X] };
-const PATCH = { '03': [['moon(w * 0.33,', 'moon(w * 0.67,'], ['moon(h * 0.3, h * 0.5', 'moon(w - h * 0.3, h * 0.5']],
+const M = 'medium', L = 'large', X = 'extraLarge', S = 'small', MIRROR = { '01': '*', '02': '*', '07': [M], '08': '*', '10': [M], '11': ['live'], '12': [M], '13': [M], '17': [S, M], '21': [M, L, X], '22': [M], '23': '*', '25': [M], '26': '*', '32': [M, L, X], '44': [M], '45': [M], '50': '*', '63': [M], '64': [M, L, X], '65': '*', '66': '*', '69': [M, L, X] };
+const PATCH = { '00': [["dy+(dy<11?' أيام':' يوم')", "dy+' أيام'"], ["+' '+months[d.getUTCMonth()]", "+' '+(full?months[d.getUTCMonth()]:months[d.getUTCMonth()].slice(0,3))"]],
+  '03': [['moon(w * 0.33,', 'moon(w * 0.67,'], ['moon(h * 0.3, h * 0.5', 'moon(w - h * 0.3, h * 0.5']],
   '14': [['x0 = wide ? 18 :', 'x0 = wide ? w - 18 - total :'], ["let cx = X;\n    const time", "let cx = w - X - 134;\n    const time"], ['let cx = X;\n    const board', 'let cx = w - X - 164;\n    const board']],
   // علامة الصح ما تنقلب، ومسافة بين الوقت والبوابة
   '50': [['M${x - r * 0.34} ${y + r * 0.02}l${r * 0.24} ${r * 0.26}l${r * 0.46} ${-r * 0.54}', 'M${x + r * 0.34} ${y + r * 0.02}l${-r * 0.24} ${r * 0.26}l${-r * 0.46} ${-r * 0.54}']],
   '12': [['padding: { v: 9, h: 0 }', 'padding: { v: 9, leading: 0, trailing: 12 }'], ['{ width: w - 12 })', '{ width: w - 24 })']],
+  '28': [['scene(h * 0.47, h * 0.52', 'scene(w - h * 0.53, h * 0.52']],
+  '01': [['draw.circle(w * 0.56, 38', 'draw.circle(w * 0.48, 38']],
+  // الأسبوع والشمس من اليسار لليمين
+  '35': [['x + W - (k + 1) * c', 'x + k * c']], '56': [['x + R * Math.cos', 'x - R * Math.cos']], '09': [["ui.h([ui.gap(), ui.text('آخر 7 أيام، بالدولار'", "ui.h([ui.text('آخر 7 أيام، بالدولار'"]],
+  // المدن بترتيب الأسماء من اليسار
+  '67': [['face(w - 10 - cw * (i % cols + 0.5)', 'face(10 + cw * (i % cols + 0.5)']],
+  '29': [['till(14, h * 0.14, W)', 'till(w - 14 - W, h * 0.14, W)']],
   '66': [["{ width: 'fill' })], { width: w - c - 12 - 36", "{ width: 'fill', spacing: 12 })], { width: w - c - 12 - 36"]],
   '69': [['language=ar', 'language=en']], '16': [['ar.wikipedia.org', 'en.wikipedia.org'], ['lines: 4, minScale: 0.6', 'lines: 3, minScale: 0.6'], ['lines: 3, minScale: 0.6, lineSpacing: -7', 'lines: 2, minScale: 0.6, lineSpacing: -7'], ['lines: 3, minScale: 0.6, lineSpacing: -6', 'lines: 2, minScale: 0.6, lineSpacing: -6']] };
 /** فروق اللغة في الكود نفسه: «قبل ساعة» تصير hour ago، وبعد العشرة العربي مفرد والإنجليزي جمع. */

@@ -63,7 +63,7 @@ struct WidgetEntry: TimelineEntry {
 }
 
 enum EntryBuilder {
-    static var placeholder: WidgetEntry { WidgetEntry(date: Date(), content: .message(symbol: "square.dashed", title: L("ويدجتي"), detail: "")) }
+    static var placeholder: WidgetEntry { WidgetEntry(date: Date(), content: .message(symbol: "square.dashed", title: L("MedoWidgy"), detail: "")) }
 
     static func key(_ family: WidgetFamily) -> SizeKey {
         if let full = WidgetFamily.fullPage, family == full { return .extraLarge }

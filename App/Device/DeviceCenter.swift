@@ -67,7 +67,7 @@ final class DeviceCenter: NSObject, CLLocationManagerDelegate {
     }
 
     private func denied(_ source: DeviceSource) -> LLMError {
-        LLMError(message: L("ما انعطى إذن \(source.title). فعّله من إعدادات الآيفون: التطبيقات، ثم ويدجتي."))
+        LLMError(message: L("ما انعطى إذن \(source.title). فعّله من إعدادات الآيفون: التطبيقات، ثم MedoWidgy."))
     }
 
     /// Apple Health أولاً. إذا التوقيع ما يسمح به نستخدم حساس الحركة، والمستخدم يعرف الفرق من شاشة الصحة.
@@ -85,7 +85,7 @@ final class DeviceCenter: NSObject, CLLocationManagerDelegate {
             _ = try? await MotionReader.query(Date().addingTimeInterval(-3600), Date())
             if CMPedometer.authorizationStatus() == .authorized { ready = true }
         }
-        guard ready else { throw LLMError(message: L("ما قدرنا نقرأ الصحة ولا الحركة. تأكد من الإذن في إعدادات الآيفون: التطبيقات، ثم ويدجتي، ثم الحركة واللياقة.")) }
+        guard ready else { throw LLMError(message: L("ما قدرنا نقرأ الصحة ولا الحركة. تأكد من الإذن في إعدادات الآيفون: التطبيقات، ثم MedoWidgy، ثم الحركة واللياقة.")) }
     }
 
     private func askLocation() async throws {
@@ -160,7 +160,7 @@ enum HealthMetric: String, AppEnum {
     ]
 }
 
-/// يخلي تطبيق الاختصارات يقرأ من Apple Health ويرسل القيمة لويدجتي، حتى لو التوقيع ما يسمح بالقراءة المباشرة.
+/// يخلي تطبيق الاختصارات يقرأ من Apple Health ويرسل القيمة لMedoWidgy، حتى لو التوقيع ما يسمح بالقراءة المباشرة.
 struct RecordHealthIntent: AppIntent {
     static let title: LocalizedStringResource = "سجّل قياس صحي"
     static let description = IntentDescription("يحفظ قيمة اليوم من Apple Health عشان تظهر في الويدجت.")

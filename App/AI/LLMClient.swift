@@ -109,7 +109,7 @@ struct LLMClient {
 
     private func authorize(_ request: inout URLRequest, forceRefresh: Bool = false) async throws {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Widgety/1.3 (iPhone)", forHTTPHeaderField: "User-Agent")
+        request.setValue("MedoWidgy/1.9 (iPhone)", forHTTPHeaderField: "User-Agent")
         if config.host == "opencode.ai" { request.setValue(conversation, forHTTPHeaderField: "x-opencode-session") }
         if config.kind == .chatGPT {
             request.setValue("Bearer " + (try await ChatGPTAuth.shared.accessToken(forceRefresh: forceRefresh)), forHTTPHeaderField: "Authorization")
@@ -389,7 +389,7 @@ struct LLMClient {
         if !functions.isEmpty {
             // باقة ChatGPT تقبل أدوات التطبيق داخل namespace فقط
             toolList = plan ? [["type": "namespace", "name": .string(Self.toolSpace),
-                                "description": "Tools of the Widgety app for building Home Screen widgets.", "tools": .array(functions)]] : functions
+                                "description": "Tools of the MedoWidgy app for building Home Screen widgets.", "tools": .array(functions)]] : functions
             if config.webSearch, banned?.hasPrefix("tools") != true { toolList.append(["type": "web_search"]) }
         }
         var body: JSONValue = [

@@ -310,7 +310,7 @@ struct ConnectionDetail: View {
         Section {
             if values.isEmpty { Text(L("ما وصلت أي قيمة بعد.")).foregroundStyle(.secondary) }
             ForEach(values, id: \.key) { item in LabeledContent(item.key, value: String((item.value["value"]?.stringValue ?? item.value["value"]?.text ?? "").prefix(40))) }
-        } footer: { Text(L("في تطبيق الاختصارات سوّ أتمتة، وأضف في آخرها إجراء «احفظ قيمة للويدجت» من ويدجتي، واكتب اسم للقيمة. بعدها اطلب ويدجت يعرضها.")) }
+        } footer: { Text(L("في تطبيق الاختصارات سوّ أتمتة، وأضف في آخرها إجراء «احفظ قيمة للويدجت» من MedoWidgy، واكتب اسم للقيمة. بعدها اطلب ويدجت يعرضها.")) }
     }
 
     private func load() { tools = (ServiceBook.link(slug)?.tools ?? []).sorted { ($0.readOnly ? 0 : 1, $0.name) < ($1.readOnly ? 0 : 1, $1.name) } }

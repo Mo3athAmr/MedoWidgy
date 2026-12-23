@@ -159,7 +159,7 @@ struct AddGuide: View {
 
     private var steps: [(String, String)] {
         [("hand.tap", L("اضغط مطولاً على مكان فاضي في الشاشة الرئيسية، ثم «تعديل» و«إضافة ويدجت».")),
-         ("magnifyingglass", L("ابحث عن «ويدجتي»، اختر «ويدجت مخصص» والمقاس اللي تبيه.")),
+         ("magnifyingglass", L("ابحث عن «MedoWidgy»، اختر «ويدجت مخصص» والمقاس اللي تبيه.")),
          ("slider.horizontal.3", L("اضغط مطولاً على الويدجت، ثم «تعديل الويدجت»، واختر «\(def.name)»."))]
     }
 

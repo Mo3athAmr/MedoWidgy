@@ -152,7 +152,7 @@ final class ScriptHTTP: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
         }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
         request.httpMethod = options["method"]?.stringValue ?? "GET"
-        request.setValue("Widgety/1.0 (iPhone)", forHTTPHeaderField: "User-Agent")
+        request.setValue("MedoWidgy/1.9 (iPhone)", forHTTPHeaderField: "User-Agent")
         for (name, value) in options["headers"]?.objectValue ?? [:] {
             guard let value = value.stringValue else { continue }
             request.setValue(try fillSecrets(value, host: host), forHTTPHeaderField: name)

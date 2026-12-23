@@ -10,7 +10,7 @@ function load(ctx) {
   return { site: site.replace(/^sc-domain:|^https?:\/\//, '').replace(/\/$/, ''), rows: rows.slice(-56), words: top('query'), pages: top('page') };
 }
 function sample(ctx) {
-  const r = random(4); return { site: 'widgety.app', rows: Array.from({ length: 56 }, (_, i) => [day(ctx.now - (58 - i) * D), Math.round(120 + i * 5 + Math.sin(i / 4) * 60 + r() * 70 + (i === 44 ? 170 : 0)), Math.round(3000 + i * 90 + r() * 900), 14 - i * 0.08]), words: [['iphone widget', 412], ['make a widget', 268], ['widgety', 190], ['real madrid widget', 133], ['ios themes', 90]], pages: [['/', 610], ['/templates', 344], ['/blog/widgets', 178]] };
+  const r = random(4); return { site: 'mysite.com', rows: Array.from({ length: 56 }, (_, i) => [day(ctx.now - (58 - i) * D), Math.round(120 + i * 5 + Math.sin(i / 4) * 60 + r() * 70 + (i === 44 ? 170 : 0)), Math.round(3000 + i * 90 + r() * 900), 14 - i * 0.08]), words: [['iphone widget', 412], ['make a widget', 268], ['my-app', 190], ['real madrid widget', 133], ['ios themes', 90]], pages: [['/', 610], ['/templates', 344], ['/blog/widgets', 178]] };
 }
 function render(ctx) {
   const d = ctx.data, w = ctx.width, h = ctx.height, ink = '#17324A', sub = '#4D6A80', bg = { gradient: 'linear', colors: ['#F9D9B8', '#F8EBDD', '#CFE3EA'], stops: [0, 0.4, 1] };

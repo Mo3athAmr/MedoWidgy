@@ -73,7 +73,7 @@ enum ImageStore {
            let cached = downsample(CGImageSourceCreateWithURL(file as CFURL, nil)) { return cached }
 
         var request = URLRequest(url: url, timeoutInterval: 10)
-        request.setValue("Widgety/1.0 (iPhone)", forHTTPHeaderField: "User-Agent")
+        request.setValue("MedoWidgy/1.9 (iPhone)", forHTTPHeaderField: "User-Agent")
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200, data.count < 8_000_000,
               let small = downsample(CGImageSourceCreateWithData(data as CFData, nil)) else { return nil }

@@ -299,7 +299,7 @@ struct DiagnosticsView: View {
                 check(L("التطبيق والويدجت يشوفون نفس البيانات"), shared,
                       fix: L("التوقيع ما أعطى صلاحية App Group. ثبّت ملف IPA الأصلي بدون تعديل."))
                 check(L("الويدجت اشتغل على هذا الجهاز"), heartbeat != nil,
-                      fix: L("أضف ويدجت من «ويدجتي» لشاشتك، ثم ارجع هنا. إذا ما ظهر التطبيق في القائمة، أعد تشغيل الآيفون."))
+                      fix: L("أضف ويدجت من «MedoWidgy» لشاشتك، ثم ارجع هنا. إذا ما ظهر التطبيق في القائمة، أعد تشغيل الآيفون."))
             } footer: {
                 if let heartbeat {
                     Text(L("آخر تشغيل للويدجت: \(heartbeat.formatted(.relative(presentation: .named))). على شاشتك الآن: \(installed ?? 0)."))
